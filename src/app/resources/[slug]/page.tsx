@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { and, eq } from "drizzle-orm";
+import { ArrowLeft, Clock, ShieldAlert } from "lucide-react";
+import { db } from "@/db";
+import { educationalResources } from "@/db/schema";
+import { Badge } from "@/components/ui/badge";
+export const dynamic = "force-dynamic";
+export default async function ResourcePage({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const [resource] = await db.select().from(educationalResources).where(and(eq(educationalResources.slug, slug), eq(educationalResources.isPublished, true))).limit(1); if (!resource) notFound(); return <main><article><header className="bg-[#edf1e5]"><div className="mx-auto max-w-4xl px-5 py-14 sm:py-20"><Link href="/resources" className="inline-flex items-center gap-2 text-xs font-bold text-stone-600"><ArrowLeft size={15} />All field notes</Link><div className="mt-8 flex gap-2"><Badge>{resource.category}</Badge><Badge><Clock size={12} />{resource.readMinutes} min read</Badge></div><h1 className="mt-5 font-serif text-5xl leading-[.98] tracking-[-.04em] text-[#173e2c] sm:text-7xl">{resource.title}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-stone-600">{resource.excerpt}</p></div></header><div className="mx-auto grid max-w-4xl gap-8 px-5 py-12 md:grid-cols-[1fr_220px]"><div className="prose-resource">{resource.content}</div><aside><div className="sticky top-28 rounded-2xl border border-amber-200 bg-amber-50 p-5"><ShieldAlert className="text-amber-800" /><h2 className="mt-3 font-serif text-xl font-bold">Use local judgment</h2><p className="mt-2 text-xs leading-5 text-amber-900">This is general educational material, not an agronomic diagnosis or government program guarantee. Verify current rules and seek qualified local advice for crop-specific decisions.</p></div></aside></div></article></main>; }

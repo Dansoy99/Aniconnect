@@ -1,0 +1,15 @@
+"use client";
+import { useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+export function DashboardShell({ eyebrow, title, description, demo, tabs, children }: { eyebrow: string; title: string; description: string; demo: boolean; tabs: string[]; children: (active: string) => ReactNode }) {
+  const [active, setActive] = useState(tabs[0]); const router = useRouter();
+  async function logout() { await fetch("/api/auth/logout", { method: "POST" }); router.push("/"); router.refresh(); }
+  return <main className="min-h-screen bg-[#f1f3eb]"><div className="border-b border-[#dce3d7] bg-[#faf9f4]"><div className="page-shell py-8"><div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><div><div className="flex flex-wrap items-center gap-2"><p className="section-kicker">{eyebrow}</p>{demo && <Badge className="border-amber-200 bg-amber-50 text-amber-900">Fictional demo account</Badge>}</div><h1 className="mt-3 font-serif text-4xl font-bold tracking-[-.03em] text-[#173e2c] sm:text-5xl">{title}</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">{description}</p></div><Button variant="outline" size="sm" onClick={logout}><LogOut size={15} />Sign out</Button></div><div className="mt-7 flex gap-1 overflow-x-auto rounded-2xl bg-[#e9ede3] p-1.5" role="tablist">{tabs.map((tab) => <button role="tab" aria-selected={active === tab} key={tab} onClick={() => setActive(tab)} className={`relative min-h-10 shrink-0 rounded-xl px-4 text-xs font-bold capitalize transition ${active === tab ? "text-green-950" : "text-stone-500 hover:text-green-900"}`}>{active === tab && <motion.span layoutId="dashboard-tab" className="absolute inset-0 rounded-xl bg-white shadow-sm" />}<span className="relative">{tab}</span></button>)}</div></div></div><div className="page-shell py-8"><AnimatePresence mode="wait"><motion.div key={active} role="tabpanel" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .2 }}>{children(active)}</motion.div></AnimatePresence></div></main>;
+}
+export function StatCard({ label, value, note }: { label: string; value: string | number; note: string }) { return <div className="rounded-2xl border border-[#dfe5da] bg-white p-5"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-stone-500">{label}</p><p className="mt-3 font-serif text-3xl font-bold text-[#173e2c]">{value}</p><p className="mt-2 text-[11px] leading-4 text-stone-500">{note}</p></div>; }
+export function EmptyPanel({ title, copy }: { title: string; copy: string }) { return <div className="rounded-2xl border border-dashed border-[#cbd5c7] bg-white p-10 text-center"><h3 className="font-serif text-2xl font-bold">{title}</h3><p className="mx-auto mt-2 max-w-md text-sm text-stone-500">{copy}</p></div>; }

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+:root { --ink: #173e2c; --cream: #faf9f4; --line: #dce2d7; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--cream); }
+body { margin: 0; background: var(--cream); color: #233c30; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+::selection { background: #d9f99d; color: #173e2c; }
+.font-serif { font-family: var(--font-serif); }
+.nav-link { position: relative; padding: 8px 0; font-size: 12px; font-weight: 700; color: #395748; }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 1px; background: #28583f; transition: right .25s ease; }
+.nav-link:hover::after { right: 0; }
+.page-shell { margin-inline: auto; max-width: 1440px; padding-inline: 1rem; }
+.section-kicker { display: flex; align-items: center; gap: .6rem; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #53705e; }
+.section-kicker::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+.card { border: 1px solid #e0e5db; border-radius: 1.25rem; background: white; box-shadow: 0 1px 0 rgba(20, 54, 37, .03); }
+.prose-resource { white-space: pre-wrap; color: #405448; font-size: 1.02rem; line-height: 1.9; }
+.leaflet-container { width: 100%; height: 100%; background: #e8ede3; z-index: 0; }
+.leaflet-control-attribution { font-size: 9px !important; }
+.farm-marker { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: #194c36; border: 3px solid white; box-shadow: 0 3px 10px #173e2c55; color: white; }
+.farm-marker span { transform: rotate(45deg); font-size: 12px; font-weight: 900; }
+@media (min-width: 640px) { .page-shell { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .page-shell { padding-inline: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

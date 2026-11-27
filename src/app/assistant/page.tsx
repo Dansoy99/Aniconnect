@@ -1,0 +1,2 @@
+import { AssistantChat } from "@/components/assistant-chat";
+export default function AssistantPage() { return <main><section className="border-b bg-[#edf2e5]"><div className="page-shell py-12"><p className="section-kicker">Optional agricultural intelligence</p><h1 className="mt-4 font-serif text-5xl tracking-[-.04em] text-[#173e2c] sm:text-6xl">A second pair of eyes.<br /><em className="font-normal text-[#698353]">Not a replacement for yours.</em></h1></div></section><div className="page-shell py-10"><AssistantChat /></div></main>; }
